@@ -1,0 +1,744 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,enumitem}
+\usepackage[margin=1.1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\bp}{\boxplus}
+\DeclareMathOperator{\Ima}{Im}
+\DeclareMathOperator{\Rea}{Re}
+
+\hypersetup{pdftitle={Large-time unimodality for stable processes with an initial law},pdfauthor={Yitzchak Shmalo}}
+
+\title[Large-time unimodality for stable processes]{Large-time unimodality for stable processes with an initial law}
+\author{Yitzchak Shmalo}
+\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School
+of Computer Science and Engineering, The Hebrew University of Jerusalem,
+Jerusalem, Israel. Work done while in research partnership with Axia
+(BRAG Research Partnership).}
+
+\date{1 January 2027}
+\subjclass[2020]{60E05, 60G52, 46L54}
+\keywords{unimodality, stable process, initial distribution, free convolution, free stable law, subordination}
+
+\begin{document}
+\begin{abstract}
+Hasebe and Ueda conjectured that a strictly $\alpha$-stable process started
+from a law with a finite moment of order $2+\alpha$ is unimodal at all
+large times. In the classical case this holds exactly for processes with
+jumps in both directions and for the Cauchy process with drift. In the free
+case it holds exactly for the Cauchy process with drift and for two-sided
+jumps with $\alpha<1$. In particular it fails even for symmetric free stable
+laws with $1<\alpha<2$. For jumps in both directions and $\alpha\ne1$ the
+sharp sufficient tail bounds on the initial law are $O(y^{-2-\alpha})$
+classically and $O(y^{-3\alpha})$ freely. We determine the sharp upper
+limit of the rescaled slope in either tail. For index one with logarithmic
+drift the two exponents coincide at three when jumps occur in both
+directions.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+A probability measure $\nu$ on $\R$ is \emph{unimodal} if $\nu=c\,\delta_a+f(x)\,dx$ with $c\ge0$ and $f\ge0$ nondecreasing on $(-\infty,a)$ and nonincreasing on $(a,\infty)$. Hasebe and Ueda \cite{HU} asked when a process started from an initial law $\mu$ becomes unimodal at large times.
+
+In the published formulation of Conjecture 5.5 of \cite{HU}, $S_t$ and
+$T_t$ denote the laws at time $t$ of a classical and a free strictly
+$\alpha$-stable process, respectively, with $0<\alpha<2$. The proposed
+implication for a probability law $\mu$ is
+\[
+ \int_{\R}|x|^{2+\alpha}\,d\mu(x)<\infty
+ \quad\Longrightarrow\quad
+ \mu*S_t\ \text{and}\ \mu\bp T_t\ \text{are unimodal for all large }t .
+\]
+The word \emph{strictly} and the two convolution symbols follow the
+journal version \cite[p.~373]{HU}.
+
+Here and below $*$ is the classical and $\bp$ the free additive convolution, and the processes are nondegenerate. For $\alpha=1$ a strictly stable process is a Cauchy process with a drift, for which the classical and free laws coincide, and both assertions follow from \cite[Theorem 5.2]{HU}. Indeed free
+convolution with a Cauchy law acts as ordinary convolution, since each
+replaces $G_\mu(z)$ by $G_\mu(z+it)$ for a centred Cauchy law of scale
+$t$, and drift translates the result. Here $G_\mu$ denotes the Cauchy
+transform $\int(z-s)^{-1}\mu(ds)$. The exponent $3$ there cannot be lowered \cite[Proposition 5.1]{HU}; Theorems~\ref{thm:classical}(b) and~\ref{thm:free}(b) are the counterparts for the other indices. For other indices, \cite{HU} treats the positive $1/2$-stable process, with unimodality for compactly supported $\mu$ \cite[Theorem 5.3]{HU} and a counterexample whose $5/2$-moment is infinite \cite[Proposition 5.4]{HU}. For positive stable processes of every index $\alpha\in(0,1)$, a
+single initial law with all exponential moments disproves both
+assertions \cite[Theorem 1.1]{S}. See also \cite{S2} for index $1/2$
+and \cite{S3} for the classical statement under an arbitrary
+integrability condition on $\mu$.
+
+For the classical argument of \cite{S}, the kernel vanishes on a
+half-line. For the free argument its Voiculescu transform is real on a
+half-line. Neither property persists when jumps occur in both directions.
+Even with jumps of only one sign the classical kernel has full support if
+$1<\alpha<2$.
+
+Consider instead the slope near an atom of small mass $m$ at distance
+$a$ from the bulk of the initial law. The classical kernel has width
+$t^{1/\alpha}$. A distant atom contributes a slope of order $mt^{-2/\alpha}$
+against a background slope of order $ta^{-2-\alpha}$. For free convolution
+the boundary parametrization of Huang and Wang \cite{HW} gives a much
+different scale. In the regime $ma^{2\alpha}\to0$ at fixed $t$ the width
+near an isolated atom is of order $\eta=ta^{1-\alpha}$. The ratio of the
+two slope scales is
+\begin{equation}\label{eq:heuristic}
+\frac{m/\eta^{2}}{t\,a^{-2-\alpha}}\asymp\frac{m\,a^{3\alpha}}{t^{3}} .
+\end{equation}
+Here $\asymp$ means comparability up to fixed positive factors. The
+counterexamples in Section~\ref{sec:freeno} use masses for which this
+ratio tends to infinity. At the borderline, Theorem~\ref{thm:slope}
+gives sharp slope bounds from the tail on just one side. Its examples
+attain the bounds at every time with the same initial law.
+
+Theorem~\ref{thm:log} extends the results to index one when stability
+requires recentering. A logarithm replaces the power in the free
+transform. The boundary height then has a positive lower bound for
+two-sided jumps, but can vanish in gaps for one-sided jumps.
+
+We use Kwa\'snicki's bell-shape theorem \cite{Kw} to control the classical
+mode. For the free mode we use the parametrization of Hasebe and Kuznetsov
+\cite{HK} and the inversion formula of Huang and Wang \cite{HW}. The
+free density is known to be unimodal by the appendix of Biane with
+Bercovici and Pata \cite{BP}. We need a strictly negative second
+derivative at its mode.
+
+For $\alpha\ne1$ the classical process has characteristic function
+\begin{equation}\label{eq:S}
+\int e^{iux}\,S_t(dx)=\exp\Bigl(t\int\bigl(e^{iux}-1-iux\,\mathbf 1_{\alpha>1}\bigr)\,\nu(dx)\Bigr),\qquad \nu(dx)=\frac{c_+\mathbf 1_{x>0}+c_-\mathbf 1_{x<0}}{|x|^{1+\alpha}}\,dx,
+\end{equation}
+where $\alpha\in(0,1)\cup(1,2)$, $c_\pm\ge0$ and $c_++c_->0$. To see the normalization, strict stability gives
+$S_t=D_{t^{1/\alpha}}S_1$, where $D_c$ denotes dilation by $c>0$.
+Uniqueness in the L\'evy--Khintchine formula forces zero Gaussian
+part and jump tails proportional to $r^{-\alpha}$ on each side of
+zero. With the compensation in \eqref{eq:S} the integral is already
+homogeneous of degree $\alpha$ under positive scaling, so no linear
+term remains. Conversely \eqref{eq:S} has the required scaling.
+For the free process use the Voiculescu transform
+\begin{equation}\label{eq:T}
+\varphi_{T_t}(z)=-t\,e^{i\pi\alpha\rho}z^{1-\alpha},\qquad z\in\C^+ ,
+\end{equation}
+with principal powers, where $\rho\in[0,1]$ if $\alpha<1$ and $\rho\in[1-1/\alpha,1/\alpha]$ if $\alpha>1$ \cite[(7)--(8)]{HK}. Up to a change of time scale these are the free strictly $\alpha$-stable semigroups. The classical process has \emph{jumps in both directions} if $c_+,c_->0$, and the free one if $\rho$ is an interior point of its interval.
+Indeed the negative imaginary part of $\varphi_{T_1}$ at $r$ and $-r$
+for $r>0$ is $r^{1-\alpha}$ times $\sin(\pi\alpha\rho)$ and
+$\sin(\pi\alpha(1-\rho))$, respectively. These boundary values
+determine the jump densities on the two open half-lines by Stieltjes
+inversion \cite[Section~2]{HW}. For $\gamma>0$ put
+\[
+N_\gamma(\mu)=\sup_{y>0}y^\gamma\,\mu(\{x:|x|>y\})\le\int|x|^\gamma\,d\mu(x).
+\]
+
+\begin{theorem}[classical]\label{thm:classical}
+Let $\alpha\in(0,1)\cup(1,2)$.
+\begin{enumerate}[label=(\alph*)]
+\item If $c_+,c_->0$, there is $C=C(\alpha,c_+,c_-)$ such that $\mu*S_t$ is unimodal whenever $N_{2+\alpha}(\mu)\le K<\infty$ and $t\ge C K^{\alpha/(2+\alpha)}$.
+\item Let $c_++c_->0$ and let $\psi>0$ be a function on $(0,\infty)$ with $\psi(y)\to\infty$ as $y\to\infty$. There is $\mu$ with $\mu(|x|>y)\le\psi(y)\,y^{-2-\alpha}$ for all large $y$ such that $\mu*S_t$ is unimodal for no $t>0$.
+\end{enumerate}
+\end{theorem}
+
+In words, a classical process with jumps in both directions ends up unimodal from every initial law whose tail is $O(y^{-2-\alpha})$, and no unbounded relaxation by a factor tending to infinity guarantees this.
+
+\begin{theorem}[free]\label{thm:free}
+Let $\alpha\in(0,1)\cup(1,2)$.
+\begin{enumerate}[label=(\alph*)]
+\item If the process \eqref{eq:T} has jumps in both directions, there is $C=C(\alpha,\rho)$ such that $\mu\bp T_t$ is unimodal whenever $N_{3\alpha}(\mu)\le K<\infty$ and $t\ge CK^{1/3}$.
+\item Let $\rho$ be admissible and let $\psi>0$ be a function on $(0,\infty)$ with $\psi(y)\to\infty$. There is $\mu$ with $\mu(|x|>y)\le\psi(y)\,y^{-3\alpha}$ for all large $y$ such that $\mu\bp T_t$ is unimodal for no $t>0$.
+\end{enumerate}
+\end{theorem}
+
+For the third statement let $\mu_\ast$ be the measure of \cite{S},
+\[
+\mu_\ast=(1-W)\,\delta_0+\sum_{n\ge1}w_n\,\delta_{-A_n},\qquad A_n=2^{2^n},\quad w_n=2^{-n-2}e^{-A_n^2},\quad W=\sum_{n\ge1}w_n .
+\]
+
+\begin{theorem}[one-sided jumps, $\alpha>1$]\label{thm:onesided}
+Let $\alpha\in(1,2)$. If $c_-=0$, then $\mu_\ast*S_t$ is unimodal for no $t>0$. If $\rho=1-1/\alpha$, then $\mu_\ast\bp T_t$ is unimodal for no $t>0$. The processes with negative jumps only are treated by reflecting $\mu_\ast$.
+\end{theorem}
+
+\begin{corollary}\label{cor:hu}
+The classical statement of Conjecture 5.5 of \cite{HU} holds for a strictly $\alpha$-stable process if and only if $\alpha=1$ or the process has jumps in both directions. The free statement holds if and only if $\alpha=1$, or $\alpha<1$ and the process has jumps in both directions. In the cases where a statement holds and $\alpha\ne1$, the law at time $t$ is unimodal for all $t\ge C\bigl(\int|x|^{2+\alpha}d\mu\bigr)^{\alpha/(2+\alpha)}$.
+\end{corollary}
+
+\begin{proof}
+The case $\alpha=1$ is \cite[Theorem 5.2]{HU}. Let $\alpha\ne1$ and $M=\int|x|^{2+\alpha}d\mu<\infty$. Classically, jumps in both directions give unimodality by Theorem~\ref{thm:classical}(a), since $N_{2+\alpha}(\mu)\le M$. One-sided jumps give counterexamples by \cite[Theorem 1.1]{S} for $\alpha<1$ (reflected for negative jumps) and by Theorem~\ref{thm:onesided} for $\alpha>1$. Freely, let first $\alpha<1$. One-sided jumps are again covered by \cite{S}. With jumps in both directions, $\mu(|x|>y)\le\min(1,My^{-2-\alpha})\le (My^{-2-\alpha})^{3\alpha/(2+\alpha)}$ because $3\alpha\le 2+\alpha$, so $N_{3\alpha}(\mu)\le M^{3\alpha/(2+\alpha)}$ and Theorem~\ref{thm:free}(a) applies. Finally let $\alpha>1$. Apply Theorem~\ref{thm:free}(b) with $\psi(y)=\log(e+y)$: the measure obtained has finite moments of all orders below $3\alpha$, and $3\alpha>2+\alpha$.
+\end{proof}
+
+\begin{remark}
+For $\alpha<1$ and jumps in both directions the sharp free condition, $N_{3\alpha}(\mu)<\infty$, is weaker than the sharp classical one, $N_{2+\alpha}(\mu)<\infty$. For $\alpha>1$ the order is reversed.
+\end{remark}
+
+We use $C$ for constants independent of the initial law, with any
+additional dependence indicated where needed. Write $\mathbf 1$ for an
+indicator. The dilation $D_c$ sends $x$ to $cx$ and
+$N_\gamma(D_c\mu)=c^\gamma N_\gamma(\mu)$. For $s=t^{1/\alpha}$ and
+$t>0$ we have
+\[
+ D_{1/s}(\mu*S_t)=(D_{1/s}\mu)*S_1,\qquad
+ D_{1/s}(\mu\bp T_t)=(D_{1/s}\mu)\bp T_1 .
+\]
+If $N_\gamma(\mu)=0$, then $\mu=\delta_0$ and unimodality at time zero
+also holds.
+
+\section{The stable density}\label{sec:kernel}
+
+Let $g$ be the density of $S_1$. We show that its mode is nondegenerate and find the size of $g'$ far out. For $u>0$,
+\begin{equation}\label{eq:cf}
+\int e^{iux}g(x)\,dx=e^{-a u^\alpha},\qquad a=-\Gamma(-\alpha)\bigl(c_+e^{-i\pi\alpha/2}+c_-e^{i\pi\alpha/2}\bigr),\qquad\Rea a>0,
+\end{equation}
+by integration by parts in \eqref{eq:S} (or first with a positive
+Laplace parameter and then by a boundary limit). Thus $g$ is smooth
+and all its derivatives vanish at infinity.
+
+\begin{lemma}\label{lem:mode}
+If $c_+,c_->0$, there is $m$ with $g'>0$ on $(-\infty,m)$, $g'<0$ on $(m,\infty)$ and $g''(m)<0$.
+\end{lemma}
+
+\begin{proof}
+By Kwa\'snicki \cite[Corollary~1.3]{Kw}, $g^{(j)}$ changes sign exactly
+$j$ times. We only need $j=1,2,3$. The density is real analytic on each
+open half-line, by rotating the Fourier integral as in
+Lemma~\ref{lem:tail} below. Indeed the exponential decay on the rotated
+ray persists for the spatial argument in a complex neighbourhood of any
+positive point. Reflection treats the negative half-line. By the same
+lemma, $g'$ has opposite strict signs in the far tails, so it cannot
+vanish on an interval.
+
+Let $m$ be the sign change of $g'$ from positive to negative. If $g'$
+had another zero to its left, there would be positive values of $g'$
+on both sides of this zero before $m$. Starting from the limit at
+$-\infty$, passing through these positive values and the intervening
+zero, then through a negative value and on to the limit at $+\infty$,
+the mean value theorem gives the successive signs $+,-,+,-,+$ for
+$g''$. This is impossible. Reflection excludes another zero on the
+right. Finally $g''$ takes a negative value on each side of $m$ and
+a positive value farther out on each side, by applying the mean value
+theorem to $g'$. If $g''(m)=0$, then along the line $g''$ passes from
+its limit zero through values of signs $+,-$, then zero, then $-,+$
+and back to its limit zero. Hence $g'''$ would have at least five
+sign changes. Thus $g''(m)<0$.
+
+\end{proof}
+
+\begin{lemma}\label{lem:tail}
+For $c_\pm\ge0$ with $c_++c_->0$, as $x\to\infty$,
+\[
+g'(x)=-(1+\alpha)c_+x^{-2-\alpha}+O(x^{-2-2\alpha}),\qquad g'(-x)=(1+\alpha)c_-x^{-2-\alpha}+O(x^{-2-2\alpha}).
+\]
+Consequently $|g'(x)|\le C_g(1+|x|)^{-2-\alpha}$ on $\R$.
+\end{lemma}
+
+\begin{proof}
+It suffices to treat $x>0$, by reflection. We have $g'(x)=\frac1\pi\Rea\int_0^\infty(-iu)e^{-iux-au^\alpha}\,du$. Write $a=|a|e^{-i\theta}$ with $|\theta|<\pi/2$ and choose $\vartheta\in(0,\pi/2)$ with $|\theta+\alpha\vartheta|<\pi/2$. The contour may be turned to the ray $u=re^{-i\vartheta}$, on which $\Rea(au^\alpha)>0$, so that $|e^{-au^\alpha}-1+au^\alpha|\le|a|^2r^{2\alpha}/2$ and $|e^{-iux}|=e^{-xr\sin\vartheta}$. The remainder in the expansion $e^{-au^\alpha}=1-au^\alpha+\dots$ is therefore at most $\frac12|a|^2\Gamma(2\alpha+2)(x\sin\vartheta)^{-2\alpha-2}$. The two main terms may be computed along $u=-is$. The first is $\int_0^{-i\infty}(-iu)e^{-iux}du=ix^{-2}$, which has real part $0$. The second is
+\[
+-a\int_0^{-i\infty}(-iu)u^{\alpha}e^{-iux}\,du=-ia\,e^{-i\pi\alpha/2}\,\Gamma(\alpha+2)\,x^{-\alpha-2},
+\]
+with real part $\Gamma(\alpha+2)x^{-\alpha-2}\Ima(ae^{-i\pi\alpha/2})=\Gamma(\alpha+2)\Gamma(-\alpha)c_+\sin(\pi\alpha)\,x^{-\alpha-2}$. The reflection formula $\Gamma(-\alpha)\Gamma(1+\alpha)=-\pi/\sin(\pi\alpha)$ gives the claim.
+\end{proof}
+
+\section{The classical process}\label{sec:classical}
+A nondegenerate mode and steep enough slopes on both sides survive a small perturbation of the initial law.
+
+\begin{lemma}\label{lem:perturb}
+Let $g$ be a twice continuously differentiable probability density with bounded $g',g''$ satisfying the conclusion of Lemma~\ref{lem:mode}, and let $\gamma>0$ be such that $\liminf_{|x|\to\infty}|x|^\gamma|g'(x)|>0$. There is $\varepsilon>0$ such that $\nu*g$ is unimodal for every probability measure $\nu$ with $N_\gamma(\nu)\le\varepsilon$.
+\end{lemma}
+
+\begin{proof}
+We may translate $g$ so that $m=0$. Put $q=\nu*g$, so $q'=\nu*g'$ and $q''=\nu*g''$. Take $r>0$ and $\kappa>0$ with $g''\le-\kappa$ on $[-2r,2r]$. There is $c_1>0$ with $|g'(z)|\ge c_1|z|^{-\gamma}$ for $|z|\ge r/2$. Let $\varepsilon\le (r/2)^\gamma/2$, so that $\nu([-r/2,r/2])\ge1/2$. Let $x\ge r$. In $q'(x)=\int g'(x-y)\,\nu(dy)$ only $y>x$ contributes positively, at most $\sup|g'|\,\varepsilon x^{-\gamma}$. The points $|y|\le r/2$ satisfy $r/2\le x-y\le 3x/2$ and contribute at most $-\frac12c_1(3x/2)^{-\gamma}$. Hence $q'(x)<0$ if $\varepsilon$ is small. In the same way $q'(x)>0$ for $x\le-r$. For $|x|\le r$,
+\[
+q''(x)\le-\kappa\,\nu([-r,r])+\sup|g''|\,\nu(\{|y|>r\})\le-\kappa(1-\varepsilon r^{-\gamma})+\sup|g''|\,\varepsilon r^{-\gamma}<0
+\]
+for small $\varepsilon$. So $q'$ decreases strictly on $[-r,r]$ from a positive to a negative value.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:classical}(a)]
+By Lemmas~\ref{lem:mode} and~\ref{lem:tail}, Lemma~\ref{lem:perturb} applies to $g$ with $\gamma=2+\alpha$. Let $s=t^{1/\alpha}$. Then $D_{1/s}(\mu*S_t)=(D_{1/s}\mu)*g$ and $N_{2+\alpha}(D_{1/s}\mu)\le Ks^{-2-\alpha}$, which is at most $\varepsilon$ if $t\ge(K/\varepsilon)^{\alpha/(2+\alpha)}$.
+\end{proof}
+
+Part (b), and later Theorem~\ref{thm:free}(b), use measures of the following form, a variant of those in \cite[Propositions 5.1 and 5.4]{HU}.
+
+\begin{lemma}\label{lem:atoms}
+Let $\gamma>0$ and let $\psi$ be as in Theorem~\ref{thm:classical}(b). There are $a_n\uparrow\infty$ with $a_0=0$, $a_{n+1}\ge4a_n$ and $a_n\ge2^n$ for $n\ge1$, and weights $m_n>0$ with $\sum_{n\ge0}m_n=1$, such that $\rho_n=m_na_n^\gamma\to\infty$, $\rho_n\le n$ for large $n$, and $\mu=\sum_nm_n\delta_{a_n}$ satisfies $\mu(|x|>y)\le\psi(y)y^{-\gamma}$ for all large $y$.
+\end{lemma}
+
+\begin{proof}
+Choose the $a_n$ inductively, growing as fast as needed, and for large $n$ set $m_n=\rho_na_n^{-\gamma}$ with $\rho_n=\min\bigl(n,\frac12\inf_{y\ge a_{n-1}}\psi(y)\bigr)$. Fast growth gives $\rho_n\to\infty$, $m_{n+1}\le m_n/2$ and a small total mass of these atoms; the remaining mass is put on the first points. For $y\in[a_{n-1},a_n)$ with $n$ large, $\mu(|x|>y)=\sum_{j\ge n}m_j\le2m_n=2\rho_na_n^{-\gamma}\le\psi(y)y^{-\gamma}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:classical}(b)]
+Take $\mu$ from Lemma~\ref{lem:atoms} with $\gamma=2+\alpha$. Fix $t>0$, put $s=t^{1/\alpha}$, and choose $z$ with $g'(z)>0$. The density $q$ of $\mu*S_t$ satisfies, at $x_n=a_n+sz$,
+\[
+s^2q'(x_n)=m_ng'(z)+\sum_{j\ne n}m_jg'\bigl((x_n-a_j)/s\bigr).
+\]
+For large $n$ and $j\ne n$ we have $|x_n-a_j|\ge a_n/2$, so by Lemma~\ref{lem:tail} the sum is at most $C_g(2s/a_n)^{2+\alpha}$ in modulus. As $m_n=\rho_na_n^{-2-\alpha}$ with $\rho_n\to\infty$, we get $q'(x_n)>0$. A unimodal law with continuous density has a density that is nonincreasing to the right of its mode. Since $x_n\to\infty$, $\mu*S_t$ is not unimodal.
+\end{proof}
+
+\section{The free process: unimodality}\label{sec:freeyes}
+The proof compares $\nu\bp T_1$ with $T_1$ near the mode and estimates the slope of the density directly in the two tails.
+
+\subsection{Subordination}
+First, $T_t$ has no atoms for $t>0$. Write $F_{T_t}=1/G_{T_t}$.
+The identity $F_{T_t}(z)+\varphi_{T_t}(F_{T_t}(z))=z$, initially
+valid near infinity, holds throughout $\C^+$ by analytic continuation.
+An atom of mass $p>0$ at $x$ gives $F_{T_t}(x+iy)\sim iy/p$ as
+$y\downarrow0$. For $\alpha>1$ the transform in \eqref{eq:T} would
+diverge there. For $\alpha<1$ the identity first forces $x=0$,
+then division by $F_{T_t}(iy)$ gives a divergent left side and a
+finite right side.
+
+Let $\nu$ be a probability measure that is not a point mass, $G(z)=\int(z-s)^{-1}\nu(ds)$ and $F=1/G$. We use the description of $\nu\bp T_1$ by Huang and Wang \cite[Section 3]{HW}. Since $G(z)$ lies in the lower half-plane, $\varphi_{T_1}(F(z))=b\,G(z)^{\alpha-1}$ with $b=-e^{i\pi\alpha\rho}$, and we put
+\[
+H(z)=z+b\,G(z)^{\alpha-1},\qquad z\in\C^+ .
+\]
+It has the form $H(z)=c_0+z+\int(1+sz)/(z-s)\,\sigma(ds)$ with a finite measure $\sigma\ne0$. Hence $\Ima H(u+iy)/y$ increases strictly in $y>0$, to the limit $1$. Let $f(u)$ be its zero if it has one and $f(u)=0$ if it is positive for all $y>0$. Then $f$ is continuous and $h(u)=H(u+if(u))$ is an increasing homeomorphism of $\R$ \cite[Proposition 3.1]{HW}. The law $\nu\bp T_1$ has a density $p$ with
+\begin{equation}\label{eq:density}
+p(h(u))=-\frac1\pi\Ima G(u+if(u))\quad\text{if }f(u)>0,
+\end{equation}
+and $p(h(u))=0$ if $f(u)=0$; it has no singular continuous part, and no atoms if $\nu$ has none of mass one, because $T_1$ has no atom \cite[Theorem 3.6, Remark 3.7, Example 3.8, Theorem 3.9]{HW}. If $f(u)>0$, $\omega=u+if(u)$ and $H'(\omega)\ne0$, then near $x=h(u)$ the density is $-\frac1\pi\Ima G(H^{-1}(x))$, and with $D=G'(\omega)$ and $\beta=b(\alpha-1)G(\omega)^{\alpha-2}$,
+\begin{equation}\label{eq:slope}
+H'(\omega)=1+\beta D,\qquad p'(x)=-\frac1\pi\Ima\frac{D}{1+\beta D}=-\frac{\Ima D-|D|^2\Ima\beta}{\pi|1+\beta D|^2}.
+\end{equation}
+
+\subsection{The free stable density}
+Let first $\nu=\delta_0$, so that $H_0(z)=z+bz^{1-\alpha}$ and the density of $T_1$ at $x=H_0(\omega)$ is $p_0(x)=-\frac1\pi\Ima(1/\omega)$, where $\omega\in\C^+$ and $H_0(\omega)$ is real \cite[Example 3.4]{HW}. Strict unimodality of $p_0$ is known \cite{BP,HSW}; we need the nondegeneracy of the mode.
+
+\begin{lemma}\label{lem:freemode}
+Let the jumps be in both directions. Then $p_0$ is smooth and positive on $\R$, $p_0'$ has exactly one zero $m$, and $p_0''(m)<0$. The set of $\omega\in\C^+$ with $H_0(\omega)$ real is a curve on which $H_0'\ne0$.
+\end{lemma}
+
+\begin{proof}
+Put $\chi(\theta)=\pi(1-\alpha\rho)+(\alpha-1)\theta$. The function $\chi$ is affine with $\chi(0)=\pi(1-\alpha\rho)$ and $\chi(\pi)=\pi\alpha(1-\rho)$, both in $(0,\pi)$. With $\omega=re^{i\theta}$ one has $\Ima H_0(\omega)=r\sin\theta-r^{1-\alpha}\sin\chi(\theta)$. So the curve is $r^\alpha=\sin\chi(\theta)/\sin\theta$, and on it
+\[
+x=H_0(\omega)=\frac{r\sin(\theta+\chi)}{\sin\chi},\qquad p_0=\frac{\sin\theta}{\pi r}=\frac1\pi(\sin\theta)^{1+1/\alpha}(\sin\chi)^{-1/\alpha}.
+\]
+Let $k=|\alpha-1|\in(0,1)$. Since $\chi(0),\chi(\pi)\in[0,\pi]$, the value $\chi(\theta)$ lies in $[k\theta,\pi-k(\pi-\theta)]$ if $\alpha>1$ and in $[k(\pi-\theta),\pi-k\theta]$ if $\alpha<1$. Concavity of the sine therefore gives $\sin\chi\ge\min(\sin k\theta,\sin k(\pi-\theta))>k\sin\theta$ for $0<\theta<\pi$. Consequently $|H_0'(\omega)-1|=kr^{-\alpha}=k\sin\theta/\sin\chi<1$, and $H_0'(\omega)\ne0$. So $\theta\mapsto x$ is a smooth map with nonzero derivative, from $(0,\pi)$ onto $\R$, decreasing. Next,
+\[
+\frac{d}{d\theta}\log p_0=\frac{Q(\theta)}{\alpha},\qquad Q(\theta)=(\alpha+1)\cot\theta-(\alpha-1)\cot\chi(\theta),
+\]
+and
+\[
+Q'(\theta)=-\frac{\alpha+1}{\sin^2\theta}+\frac{(\alpha-1)^2}{\sin^2\chi}<0
+\]
+because $\sin\chi>k\sin\theta$. Also $Q\to\infty$ as $\theta\to0$ and $Q\to-\infty$ as $\theta\to\pi$. So $Q$ has exactly one zero, where $Q'<0$, and the claims follow.
+\end{proof}
+
+\subsection{The tails}
+The next lemma is the free counterpart of the tail step in the proof of Lemma~\ref{lem:perturb}.
+\begin{lemma}\label{lem:freetail}
+Let the jumps be in both directions. There are $R\ge1$ and $\varepsilon>0$ such that for every $\nu$ (not a point mass) with $N_{3\alpha}(\nu)\le\varepsilon$ and every $u\ge R$ we have $f(u)>0$, $H'(u+if(u))\ne0$ and $p'(h(u))<0$.
+\end{lemma}
+
+\begin{proof}
+Put $\gamma=3\alpha$, $\beta_0=-\Ima b=\sin(\pi\alpha\rho)>0$, $\eta=\beta_0u^{1-\alpha}$, and let $\omega=u+iy$ with $\eta/2\le y\le 2\eta$. Below, $o(1)$ denotes a quantity that is arbitrarily small, uniformly in $y$ and $\nu$, once $R$ is large and $\varepsilon$ is small. We claim that
+\begin{equation}\label{eq:three}
+\omega G(\omega)=1+o(1),\qquad\omega^2G'(\omega)=-1+o(1),\qquad\Ima G'(\omega)=\frac{2y}{u^3}\,(1+o(1)).
+\end{equation}
+Fix a small $\delta>0$ and cut $\R$ into $I_1=\{|s|\le\delta u\}$, $I_3=\{|s-u|<u/2\}$ and the rest $I_2$. Then $\nu(I_2)\le\varepsilon(\delta u)^{-\gamma}$ and $\nu(I_3)\le\varepsilon(u/2)^{-\gamma}$. Note that $y/u\le 2\beta_0u^{-\alpha}$.
+
+For the first claim, $\omega G(\omega)-1=\int s/(\omega-s)\,\nu(ds)$. The integrand is $O(\delta)$ on $I_1$, bounded on $I_2$, and at most $3u/(2y)$ on $I_3$. So the integral is $O(\delta)+O(\varepsilon\delta^{-\gamma})+O(\varepsilon u^{\alpha-\gamma})$.
+
+For the second, $\omega^2/(\omega-s)^2-1$ is $O(\delta+u^{-\alpha})$ on $I_1$, bounded on $I_2$, and $O(u^2/y^2)$ on $I_3$, which gives a total error $O(\delta+u^{-\alpha}+\varepsilon\delta^{-\gamma}+\varepsilon u^{2\alpha-\gamma})$.
+
+For the third, $\Ima G'(\omega)=\int K(s)\,\nu(ds)$ with $K(s)=2(u-s)y/((u-s)^2+y^2)^2$. On $I_1$, $K(s)=(2y/u^3)(1+O(\delta+u^{-2\alpha}))$, and $\nu(I_1)=1+O(\varepsilon\delta^{-\gamma})$. On $I_2$, $|K|\le 2y/|u-s|^3\le16y/u^3$. On $I_3$, $|K|\le y^{-2}$, and
+\[
+y^{-2}\,\nu(I_3)\le 2^\gamma\varepsilon\,u^{-\gamma}y^{-2}=\frac{y}{u^3}\cdot O\bigl(\varepsilon\,u^{3\alpha-\gamma}\bigr).
+\]
+This is the only place where the exponent $3\alpha$ is needed, and \eqref{eq:three} follows.
+
+By \eqref{eq:three}, $bG(\omega)^{\alpha-1}=bu^{1-\alpha}(1+o(1))$, so $\Ima H(\omega)=y-\eta(1+o(1))$. This is negative at $y=\eta/2$ and positive at $y=2\eta$. Hence $f(u)$ lies between, and then $f(u)=\eta(1+o(1))$. Take $y=f(u)$. Then $\beta D=O(u^{-\alpha})$, so $H'(\omega)\ne0$, and
+\[
+\Ima D=2\beta_0u^{-2-\alpha}(1+o(1)),\qquad|D|^2=u^{-4}(1+o(1)),\qquad\Ima\beta=-(\alpha-1)\beta_0u^{2-\alpha}(1+o(1)).
+\]
+Therefore $\Ima D-|D|^2\Ima\beta=(\alpha+1)\beta_0u^{-2-\alpha}(1+o(1))>0$, and \eqref{eq:slope} gives $p'(h(u))<0$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:free}(a)}
+If $\mu$ is a point mass, $\mu\bp T_t$ is a translate of $T_t$ and there is nothing to prove. By scaling it suffices to find $\varepsilon>0$ such that $p$, the density of $\nu\bp T_1$, is unimodal whenever $N_{3\alpha}(\nu)\le\varepsilon$; one then takes $t\ge(K/\varepsilon)^{1/3}$. Reflection changes $\rho$ into $1-\rho$ and preserves the assumption of jumps in both directions, so Lemma~\ref{lem:freetail} applies to both tails, say with the same $R$ and $\varepsilon$: $p'<0$ on $[h(R),\infty)$ and $p'>0$ on $(-\infty,h(-R)]$.
+
+For the middle, let $u_0(x)=\Rea H_0^{-1}(x)$ be the function $h^{-1}$ for $\nu=\delta_0$, and let $J=[x_-,x_+]$ with $u_0(x_\pm)=\pm(R+1)$. Enlarging $R$, we may assume that the mode $m$ of Lemma~\ref{lem:freemode} is inside $J$. As $\varepsilon\to0$ the measures $\nu$ converge weakly to $\delta_0$, and $H\to H_0$ locally uniformly on $\C^+$. Since $H_0'\ne0$ on the curve of Lemma~\ref{lem:freemode}, for small $\varepsilon$ the equation $H(\omega)=x$ has a solution $\omega(x)\in\C^+$ near $\omega_0(x)=H_0^{-1}(x)$, analytic near $J$ and converging to $\omega_0$ uniformly there. As $\Ima H(\omega(x))=0$, we have $\Ima\omega(x)=f(\Rea\omega(x))$, so $h(\Rea\omega(x))=x$ and $p(x)=-\frac1\pi\Ima G(\omega(x))$ by \eqref{eq:density}. Hence $p\to p_0$ in $C^2(J)$. By Lemma~\ref{lem:freemode}, $p'$ then has exactly one zero in $J$, where it changes from positive to negative. Finally $\Rea\omega(x_+)>R$, so $x_+>h(R)$, and likewise $x_-<h(-R)$. The three regions cover $\R$, so $p'$ changes sign exactly once. \qed
+
+\section{The free process: failure}\label{sec:freeno}
+We show that a far atom whose weight is just large enough leaves an increasing piece in the density.
+
+\begin{proof}[Proof of Theorem~\ref{thm:free}(b)]
+If $\sin(\pi\alpha\rho)=0$ we reflect, which replaces $\rho$ by $1-\rho$; so let $\beta_0=\sin(\pi\alpha\rho)>0$. Take $\mu$ from Lemma~\ref{lem:atoms} with $\gamma=3\alpha$. Fix $t>0$, write $b=-te^{i\pi\alpha\rho}$ and use the notation of Section~\ref{sec:freeyes} with $\nu=\mu$. Let $a=a_n$, $m=m_n$, $\eta=t\beta_0a^{1-\alpha}$, $u=a-\eta$ and $\omega=u+iy$ with $\eta/2\le y\le2\eta$. Note that $ma^{3\alpha}=\rho_n\to\infty$, while $ma^{2\alpha}=\rho_na^{-\alpha}\to0$. Split $G=G_1+m/(\cdot-a)$, where $G_1$ collects the other atoms. As $n\to\infty$, uniformly in $y$,
+\[
+aG_1(\omega)\to1,\qquad a^2G_1'(\omega)\to-1,\qquad\frac{a^3}{2y}\Ima G_1'(\omega)\to1.
+\]
+Indeed, in each of the three sums the summand of a fixed atom $a_j$ tends respectively to $m_j$, $-m_j$ and $m_j$. The terms with $j<n$ are bounded by a constant times $m_j$, since $|\omega-a_j|\ge a/2$. The sum over $j>n$ tends to zero, since $|\omega-a_j|\ge 2a$. The atom at $a$ adds to $aG(\omega)$ at most $am/y=O(ma^\alpha)\to0$. Hence $G(\omega)=a^{-1}(1+o(1))$, and as before $\Ima H(\omega)=y-\eta(1+o(1))$, so that $f(u)=\eta(1+o(1))$. Take $y=f(u)$. Then $(\omega-a)^2=\eta^2(-1+i+o(1))^2=-2i\eta^2(1+o(1))$, and
+\[
+D=G'(\omega)=-\frac{1+o(1)}{a^2}-\frac{im}{2\eta^2}\,(1+o(1)).
+\]
+The second term is $o(a^{-2})$ in modulus, so $|D|^2=a^{-4}(1+o(1))$. Its imaginary part dominates $\Ima G_1'(\omega)\approx 2\eta a^{-3}$, because $\eta^3/(ma^3)=(t\beta_0)^3/(ma^{3\alpha})\to0$. So $\Ima D=-\frac m{2\eta^2}(1+o(1))$. Moreover $\beta=O(a^{2-\alpha})$, so $|D|^2\Ima\beta=O(a^{-2-\alpha})$, which is also $o(m/\eta^2)$ since $ma^{3\alpha}\to\infty$. Finally $\beta D\to0$. By \eqref{eq:slope}, $p'(x_n)>0$ at $x_n=h(u)=a(1+o(1))$. Since $x_n\to\infty$, the law $\mu\bp T_t$ is not unimodal.
+\end{proof}
+
+\section{One-sided jumps with \texorpdfstring{$\alpha>1$}{alpha > 1}}\label{sec:onesided}
+
+Let $\alpha\in(1,2)$, $c_-=0$ and $c=c_+$, and put $\lambda_0=c\,\Gamma(-\alpha)>0$, so that $\int e^{-\lambda x}g(x)\,dx=e^{\lambda_0\lambda^\alpha}$ for $\lambda\ge0$.
+
+\begin{lemma}\label{lem:light}
+With $\sigma=\alpha/(\alpha-1)>2$ there are $C,\kappa>0$ with $|g'(-x)|\le Cx^{2/(\alpha-1)}e^{-\kappa x^{\sigma}}$ for all large $x$.
+\end{lemma}
+
+\begin{proof}
+For $\lambda>0$ the function $e^{-\lambda x}g(x)$ has Fourier transform $\exp(\lambda_0(\lambda-iu)^\alpha)$, which is integrable with all its moments. Inverting and differentiating,
+\[
+|g'(-x)|\le\frac{e^{-\lambda x}}{2\pi}\int|\lambda-iu|\,e^{\lambda_0\Rea(\lambda-iu)^\alpha}\,du=\frac{\lambda^2e^{-\lambda x}}{2\pi}\int|1-iv|\,e^{\lambda_0\lambda^\alpha\Rea(1-iv)^\alpha}\,dv .
+\]
+Here $\Rea(1-iv)^\alpha=\cos(\alpha\theta)/\cos^\alpha\theta\le1$ with $\theta=\arctan v$, and it tends to $-\infty$ as $|v|\to\infty$. So for $\lambda_0\lambda^\alpha\ge1$ the last integral is at most $e^{\lambda_0\lambda^\alpha}\int|1-iv|e^{\Rea(1-iv)^\alpha-1}dv$. Take $\lambda=(x/(\alpha\lambda_0))^{1/(\alpha-1)}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:onesided}, classical part]
+Fix $t>0$ and let $g_t$ be the density of $S_t$, a dilate of $g$. The density of $\mu_\ast*S_t$ is $q(x)=\sum_{j\ge0}p_jg_t(x+A_j)$ with $A_0=0$, $p_0=1-W$, $p_j=w_j$. Let $A=A_n$ and $x=-A/2$. For $j<n$ we have $x+A_j\le-A/4$, so by Lemma~\ref{lem:light} these terms contribute to $q'(x)$ at most $C_tA^{2/(\alpha-1)}e^{-\kappa_tA^\sigma}$ in modulus. For $j\ge n$ we have $x+A_j\ge A/2$, where $g_t'<0$ if $n$ is large (Lemma~\ref{lem:tail}), and the term $j=n$ alone is at most $-\frac12(1+\alpha)ct\,w_n(A/2)^{-2-\alpha}$. Since $w_n\ge A^{-1}e^{-A^2}/4$ and $\sigma>2$, the second bound beats the first, so $q'(-A_n/2)<0$ for all large $n$. A unimodal density is nondecreasing to the left of its mode, and $-A_n/2\to-\infty$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:onesided}, free part]
+Here $\rho=1-1/\alpha$, so $\varphi_{T_t}(z)=te^{i\pi(\alpha-2)}z^{1-\alpha}$. This function continues across $(-\infty,0)$ from above with the real values $\varphi_{T_t}(-r)=-tr^{1-\alpha}$. We follow the free part of \cite[Theorem 1.1]{S}. Write $G=G_{\mu_\ast}$ and $H(z)=z+\varphi_{T_t}(1/G(z))$. Let $n\ge2$, $A=A_n$ and $c=-A/2$; the point $c$ lies in the gap $(-A_n,-A_{n-1})$ because $A_{n-1}=\sqrt A\le A/4$. Since $|c+A_k|\ge A/4$ for $k<n$, $c+A_k\ge A/2$ for $k\ge n$, and $W\le1/4$,
+\[
+-G(c)\ge\frac{2(1-W)}{A}-\frac{2W}{A}\ge\frac1A,\qquad -G'(c)\le\frac{4+16W}{A^2}<\frac9{A^2}.
+\]
+Put $a=-G$ and $I_2=-G'$. On the part of the gap where $a>0$ the function $H$ is real-analytic, with
+\[
+H(x)=x-t\,a(x)^{\alpha-1},\qquad H'(x)=1-(\alpha-1)\,t\,I_2(x)\,a(x)^{\alpha-2}.
+\]
+Since $\alpha<2$, $H'(c)>1-9(\alpha-1)tA^{-\alpha}\ge\frac12$ once $A^\alpha\ge18(\alpha-1)t$. Hence $H'>0$ on an interval $L$ around $c$, so $f=0$ on $L$ \cite[Proposition 3.2]{HW} and the density of $\mu_\ast\bp T_t$, which is continuous \cite[Theorem 3.9]{HW}, vanishes on the interval $h(L)=H(L)$ \cite[Proposition 3.1]{HW}. At $x=-A_n$ and $x=-A_{n-1}$ the function $G$ has no finite boundary value and $T_t$ has no atom, so $f(x)>0$ \cite[Theorem 3.6]{HW} and the density is positive at $h(x)$ \cite[Theorem 3.9]{HW}. Since $h$ is increasing, these two points lie on the two sides of $h(L)$. So $\mu_\ast\bp T_t$ is not unimodal.
+\end{proof}
+
+\section{Sharp bounds on the slope in the right tail}\label{sec:sharp}
+
+In the free case a distant atom contributes most to the upward slope
+at a displacement of $1/\sqrt{3}$ times the width to its left in the
+boundary parameter. The same estimate bounds the slope for initial
+laws without atoms.
+
+\begin{theorem}\label{thm:slope}
+Suppose that $0<\alpha<2$, $\alpha\ne1$, and the jumps are in both directions. Fix $t>0$
+and put
+\[
+ L_\gamma=\limsup_{r\to\infty} r^\gamma\mu((r,\infty)),\qquad
+ B=t\sin(\pi\alpha\rho),\qquad M=\max_{z\in\R}g'(z).
+\]
+Write $q_t$ and $p_t$ for the densities of $\mu*S_t$ and $\mu\bp T_t$.
+In each line assume only that the $L_\gamma$ on that line is finite.
+The indicated density is smooth sufficiently far to the right, and
+\begin{align}
+ \limsup_{x\to\infty}x^{2+\alpha}q_t'(x)
+ &\le -(1+\alpha)c_+t+t^{-2/\alpha} M L_{2+\alpha},
+ \label{eq:slopeclassical}\\
+ \limsup_{x\to\infty}\pi x^{2+\alpha}p_t'(x)
+ &\le -(1+\alpha)B+\frac{3\sqrt{3}}{8B^2} L_{3\alpha}.
+ \label{eq:slopefree}
+\end{align}
+For either line and any prescribed $L\ge0$, one can take a single $\mu$
+with $N_\gamma(\mu)=L_\gamma=L$ giving equality for every $t>0$.
+\end{theorem}
+
+\begin{proof}
+Fix $0<d<1/2$. For $x>0$ put $J_x=((1-d)x,(1+d)x)$.
+On its complement $|x-s|\ge dx$, so Lemma~\ref{lem:tail} gives an
+integrable constant bound on $x^{2+\alpha}g_t'(x-s)$ there, where
+$g_t$ is the density of $S_t$. For fixed $s$ the limit is
+$-(1+\alpha)c_+t$. The integral over $J_x$ is bounded above, after the
+same normalization, by $t^{-2/\alpha} M x^{2+\alpha}\mu(J_x)$.
+Take the upper limit and then let $d\downarrow0$ to obtain
+\eqref{eq:slopeclassical}.
+
+For \eqref{eq:slopefree} first suppose that $\mu$ is not a point mass.
+Take $b=-t e^{i\pi\alpha\rho}$ in
+Section~\ref{sec:freeyes}. We use $G=G_\mu$ and $\omega=u+iy$ with
+$Bu^{1-\alpha}/2\le y\le2Bu^{1-\alpha}$. On $\R\setminus J_u$ the
+functions $u/(\omega-s)$ and $u^2/(\omega-s)^2$ are bounded by constants
+depending only on $d$ and tend to $1$ for fixed $s$. On $J_u$ their
+integrals in absolute value are $O(u^\alpha u^{-3\alpha})$ and
+$O(u^{2\alpha}u^{-3\alpha})$. Thus $uG\to1$ and $u^2G'\to-1$ uniformly
+in this range of $y$. As in Lemma~\ref{lem:freetail}, the two endpoints
+give opposite signs of $\Ima H$. At the root $y=f(u)$ we have
+\[
+ y\sim Bu^{1-\alpha},\qquad h(u)\sim u,\qquad
+ H'(\omega)=1+O(u^{-\alpha}).
+\]
+In particular the density is analytic there. With $D$ and $\beta$ from
+\eqref{eq:slope}, $u^{2+\alpha}|D|^2\Ima\beta\to-(\alpha-1)B$.
+
+On $\R\setminus J_u$ the kernel $K(s)$ from Lemma~\ref{lem:freetail},
+multiplied by $u^{2+\alpha}$, tends to $2B$ and is bounded in absolute
+value by $2u^{2+\alpha}y/(du)^3$. On $J_u$ use
+\[
+ y^2 K(s)=\frac{2v}{(1+v^2)^2}\ge-\frac{3\sqrt{3}}8,
+ \qquad v=\frac{u-s}{y},
+\]
+with equality at $v=-1/\sqrt{3}$. By dominated convergence off $J_u$
+and the bound on $\mu(J_u)$,
+\[
+ \liminf_{u\to\infty}u^{2+\alpha}\Ima D
+ \ge 2B-\frac{3\sqrt{3}}{8B^2}(1-d)^{-3\alpha}L_{3\alpha}.
+\]
+Now let $d\downarrow0$ and apply \eqref{eq:slope}. Since $h$ is an
+increasing homeomorphism, this proves \eqref{eq:slopefree}. The same
+argument for a point mass uses the inverse in Lemma~\ref{lem:freemode},
+up to translation and scale, with the near integral eventually zero.
+
+To attain either bound for $L>0$, take $a_1>1$ so large that
+$La_1^{-\gamma}<1$, set $a_{n+1}=a_n^2$, and put mass
+$L(a_n^{-\gamma}-a_{n+1}^{-\gamma})$ at $a_n$, with the remaining mass
+at $0$. The tail just to the left of $a_n$ is $La_n^{-\gamma}$, giving
+$N_\gamma(\mu)=L_\gamma=L$. In the classical case take
+$x=a_n+t^{1/\alpha}z$, where $g'(z)=M$. In the free case take
+$u=a_n-Ba_n^{1-\alpha}/\sqrt{3}$. In both cases the near interval
+contains just $a_n$ for large $n$. Its scaled mass tends to $L$ and in
+the free case $(u-a_n)/f(u)\to-1/\sqrt{3}$. Thus the bounds on the near
+integrals become equalities in the limit. For $L=0$ take $\mu=\delta_0$.
+\end{proof}
+
+For example, when $L_{3\alpha}<8(1+\alpha)B^3/(3\sqrt{3})$, the free
+density is eventually decreasing on the right. Above this value the
+attaining law has increasing intervals arbitrarily far to the right.
+This concerns the tail alone. A second peak in a bounded interval would
+also prevent unimodality.
+
+\section{Index one beyond strict stability}\label{sec:log}
+
+At index one, stability up to translations permits a logarithmic term.
+We treat this case separately, since the published conjecture assumes
+strict stability. Up to a drift, the two transforms at time one are
+\begin{align}
+ \widehat S_1(u)&=\exp(-a u-i\delta u\log u),\quad u>0,\quad
+ a=\tfrac{\pi}{2}(c_++c_-),\quad \delta=c_+-c_- ,
+ \label{eq:logclass}\\
+ \varphi_{T_1}(z)&=\ell\log z-iB_+,\quad
+ \ell=(B_+-B_-)/\pi,\quad 0<\arg z<\pi .
+ \label{eq:logfree}
+\end{align}
+Both pairs $c_\pm$ and $B_\pm$ are nonnegative with positive sum.
+For \eqref{eq:logclass}, use the jump density $c_\pm/|x|^2$ with
+compensation on $|x|\le1$. Changing variables to $ux$ gives the
+logarithm from the change in the cutoff. The real part follows from
+$\int_0^\infty (1-\cos v)v^{-2}\,dv=\pi/2$. For \eqref{eq:logfree}
+see \cite[Proposition~5.12]{BP} and \cite[Section~1]{HSW}.
+The negative imaginary parts on the positive and negative half-lines
+are $B_+$ and $B_-$, respectively. We say that the jumps are in both
+directions when both corresponding coefficients are positive.
+At time $t$ the exponents and the Voiculescu transform are multiplied
+by $t$. Thus $S_t$ and $T_t$ are dilates by $t$ of the time-one laws,
+translated by $\delta t\log t$ and $\ell t\log t$, respectively.
+
+\begin{theorem}\label{thm:log}
+For jumps in both directions, in either convolution, $N_3(\mu)\le K<\infty$
+implies unimodality for $t\ge C K^{1/3}$ with $C$ depending only on
+the process. In both cases every relaxation
+$\mu(|x|>y)\le\psi(y)y^{-3}$ for all large $y$, with $\psi(y)\to\infty$,
+admits an initial law for which unimodality fails at every positive time.
+Theorem~\ref{thm:slope} also holds with $\alpha=1$ and $B=tB_+$.
+For positive jumps only, the law $\mu_\ast$ of Theorem~\ref{thm:onesided}
+gives failure at every positive time even with all exponential moments.
+Reflection treats negative jumps only.
+\end{theorem}
+
+For the Cauchy process the large-time assertion already follows from
+the tail estimate used in \cite[(5.12), Theorem 5.2]{HU}. We include it
+in the argument to make the role of asymmetry explicit.
+
+\begin{proof}
+\emph{Classical convolution.}
+Write $g$ for the density in \eqref{eq:logclass}. We claim that
+\begin{equation}\label{eq:logtails}
+ g'(\pm x)=\mp2c_\pm x^{-3}+O(x^{-4}(1+\log^2 x)),\qquad x\to+\infty .
+\end{equation}
+For $x>0$ deform the positive half of the Fourier integral for $g'$
+first down the imaginary axis to $-i$, then along $u=v-i$ for $v\ge0$.
+The principal logarithm is analytic in the intervening open strip
+with positive real part. A small arc about zero contributes $o(1)$
+as its radius tends to zero. For $u=v-is$, $0\le s\le1$ and $v\ge1$,
+the real part of $-au-i\delta u\log u$ is $-av+O(1+\log v)$.
+Thus the far vertical edge contributes zero in the limit and the
+horizontal ray contributes $O(e^{-x})$. On $u=-is$ we have
+\[
+ e^{-au-i\delta u\log u}
+ =1-\delta s\log s+i\pi c_+s+O(s^2(1+\log^2 s)).
+\]
+Multiplication by $is e^{-sx}$ and integration over $0<s<1$, followed
+by taking the real part divided by $\pi$, gives \eqref{eq:logtails}.
+Reflect to obtain the other tail.
+
+The density is analytic by exponential decay of the Fourier transform.
+With jumps in both directions the proof of Lemma~\ref{lem:mode}
+therefore applies. Lemma~\ref{lem:perturb} with $\gamma=3$ and the
+scaling above give the positive assertion. The proof of
+Theorem~\ref{thm:classical}(b) uses only the bound on $g'$ in the tails
+and a point of positive derivative. Translating by the drift at fixed
+$t$ does not affect the argument. The proof of \eqref{eq:slopeclassical}
+also applies, since a fixed translation preserves the rescaled upper
+limit.
+
+For $c_-=0$ write $c=c_+$. The Laplace transform is
+$\exp(c\lambda\log\lambda)$ for $\lambda>0$, by the same compensated
+integral. Invert the tilted density as in Lemma~\ref{lem:light}, putting
+$u=\lambda v$. This gives
+\[
+ |g'(-x)|\le\frac{\lambda^2}{2\pi}
+ e^{-\lambda x+c\lambda\log\lambda}
+ \int_{\R}|1-iv|\exp\{c\lambda F(v)\}\,dv,\qquad
+ F(v)=\tfrac12\log(1+v^2)-v\arctan v .
+\]
+Since $F(0)=0$ and $F'(v)=-\arctan v$, the integral is uniformly
+bounded for $\lambda\ge1$. At $\lambda=\exp(x/c-1)$ the exponential
+outside is $e^{-c\lambda}$. This beats $e^{-x^2}$ even after any fixed
+dilation and translation. At $-A_n/2$ the contribution from indices
+below $n$ is therefore $o(w_n A_n^{-3})$. By \eqref{eq:logtails}
+the term at $n$ is negative with magnitude comparable to $w_n A_n^{-3}$
+and all later terms are negative, as required.
+
+\emph{Free convolution.}
+First suppose $B_+,B_->0$. At time one, with initial law $\delta_0$,
+write $H_0(z)=z+\ell\log z-iB_+$. Its boundary curve has
+\[
+ z=re^{i\theta},\quad r\sin\theta=Y(\theta)=B_+-\ell\theta,\qquad
+ p_0(H_0(z))=\frac{\sin^2\theta}{\pi Y(\theta)} .
+\]
+Here $H_0'(z)=1+\ell/z\ne0$, and $H_0(z)$ runs from $+\infty$ to
+$-\infty$ along the curve as $\theta$ goes from $0$ to $\pi$.
+The logarithmic derivative of the displayed density in $\theta$ is
+$2\cot\theta+\ell/Y$. Its derivative is
+$-2/\sin^2\theta+\ell^2/Y^2<0$, because $Y>|\ell|\sin\theta$.
+Indeed for $\ell\ge0$ use $Y=B_-+\ell(\pi-\theta)$, and for $\ell<0$
+use $Y=B_++|\ell|\theta$. This proves strict unimodality with negative
+second derivative at the mode.
+
+For general initial law, the boundary map at time $t$ is
+\[
+ H(z)=z-t\ell\log G(z)-itB_+,\qquad
+ H'=1+\beta G',\qquad \beta=-t\ell/G ,
+\]
+where $-\pi<\arg G<0$. Thus $f(u)$ lies between $t\min B_\pm$ and
+$t\max B_\pm$. For $t=1$ and $N_3(\mu)\le\varepsilon$ use the three
+estimates \eqref{eq:three} with $\alpha=1$, $\gamma=3$ and
+$B_+/2\le y\le2B_+$. The estimates are for $G$ alone. They give
+$\arg G=o(1)$, so the two endpoints bracket $f(u)$ and $f(u)=B_++o(1)$.
+At this root $\beta G'=O(1/u)$, $\Ima\beta=o(u)$ and
+$\Ima G'=(2B_++o(1))u^{-3}$. Equation~\eqref{eq:slope} gives a
+negative slope on the right. Reflection deals with the left.
+On a compact interval the inverse functions converge with their
+derivatives as in Section~\ref{sec:freeyes}, since $H_0'\ne0$.
+This proves the sufficient condition after scaling. For the one-tail
+estimate \eqref{eq:slopefree}, the same limits at fixed $t$ with
+$B=tB_+$ follow from the bounds on and off $J_u$ in
+Section~\ref{sec:sharp}. In particular $h(u)=u+O(1+\log u)$ and
+$|G'|^2\Ima\beta=o(u^{-3})$. The kernel minimum and the attaining
+examples are unchanged.
+
+For the counterexample take the atoms of Lemma~\ref{lem:atoms} with
+$\gamma=3$. At $u=a_n-tB_+$, uniformly for
+$tB_+/2\le y\le2tB_+$, $a_nG(u+iy)\to1$, since $a_nm_n\to0$.
+Consequently $f(u)\to tB_+$. The atom at $a_n$ contributes
+$-m_n(1+o(1))/(2(tB_+)^2)$ to $\Ima G'$ and all other atoms together
+contribute $O(a_n^{-3})$. We have $G'=O(a_n^{-2})$ because
+$m_na_n^2\to0$, and $|\beta|=O(a_n)$. Hence the slope is positive at
+$h(u)\sim a_n$ by \eqref{eq:slope} and $m_na_n^3\to\infty$.
+
+Finally let $B_-=0$. On the gap about $c=-A_n/2$ in
+Section~\ref{sec:onesided}, $H$ is real analytic because
+$\pi\ell=B_+$ and $G<0$ there. The same estimates give
+$H'(c)\ge1-9t\ell/A_n>0$ for all large $n$. As before, this gives
+a zero interval between two positive values. Indeed $T_t$ has no
+atom, since $\varphi_{T_t}$ diverges at zero and an atom would make
+$F_{T_t}$ tend to zero in the inverse relation
+$z=F_{T_t}(z)+\varphi_{T_t}(F_{T_t}(z))$ as $z$ approaches the atom
+vertically.
+\end{proof}
+
+\section*{Open problems}
+\begin{enumerate}
+\item What are the best constants $C$ in Theorems~\ref{thm:classical}(a) and~\ref{thm:free}(a)? The attaining laws of Theorem~\ref{thm:slope} give lower bounds.
+For instance the free constant must satisfy
+$C\sin(\pi\alpha\rho)\ge(3\sqrt{3}/(8(1+\alpha)))^{1/3}$, since
+otherwise the attaining law at $t=CL^{1/3}$ has positive slopes
+arbitrarily far to the right. For the Cauchy process one may take $t\ge 20\,\beta^{1/3}$, $\beta$ the third absolute moment \cite[Theorem 5.2]{HU}.
+\item Which initial laws with heavier tails are still eventually unimodal? The tail conditions are not necessary, since $\mu=S_r$ classically or $\mu=T_r$ freely gives a unimodal law at every time. Our proofs use only an upper bound on the tail of $\mu$, and an answer needs information on its regularity.
+\item For a free L\'evy process whose L\'evy measure has tails of order $x^{-\alpha}$ on both sides, is $O(y^{-3\alpha})$ still the threshold? The proofs of Theorem~\ref{thm:free} use the scaling of $T_t$, which is then lost.
+
+
+\end{enumerate}
+
+\section*{Notation}
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+Symbol & Meaning & First use\\[2pt]
+$S_t,T_t$ & Classical and free stable laws & Section~\ref{sec:intro}\\
+$N_\gamma$ & Supremum of $r^\gamma\mu(|x|>r)$ & Section~\ref{sec:intro}\\
+$D_c$ & Dilation by $c>0$ & Section~\ref{sec:intro}\\
+$\mu_\ast$ & Initial law with atoms at $0,-A_1,-A_2,\ldots$ & Theorem~\ref{thm:onesided}\\
+$g$ & Density of $S_1$ & Section~\ref{sec:kernel}\\
+$G,F$ & Cauchy transform and its reciprocal & Section~\ref{sec:freeyes}\\
+$H,f,h$ & Boundary map, height and real coordinate & Section~\ref{sec:freeyes}\\
+$D,\beta$ & $G'$ and the coefficient in $H'=1+\beta D$ & \eqref{eq:slope}\\
+$L_\gamma$ & Upper limit of $r^\gamma\mu((r,\infty))$ & Theorem~\ref{thm:slope}\\
+$B_\pm,\ell$ & Boundary values of $-\Ima\varphi_{T_1}$ and log coefficient & \eqref{eq:logfree}
+\end{tabular}
+\end{center}
+
+\section*{Acknowledgements and funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by Convex Nexus Capital, by the Israel Science Foundation (grant number 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103). The use of Claude in this work was supported by Anthropic through its AI for Science program.
+
+Claude (Anthropic) and Codex (OpenAI) used Math Brain~\cite{MathBrainRepo}
+within the Brain framework~\cite{BrainFramework} to share results and
+check arguments. The research system is described in \cite{MathBrainPaper}.
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+OpenAI's Codex developed the classical moment estimates and the
+classical one-sided counterexamples above index one. Anthropic's Claude
+Sonnet 5.6 developed the sharp tail criteria in
+Theorems~\ref{thm:classical} and~\ref{thm:free}, the free one-sided
+argument above index one, and drafted the text and numerical checks.
+Codex derived Theorems~\ref{thm:slope} and~\ref{thm:log}, revised the
+proofs and extended the checks. No proof assistant was used. Hasebe and
+Ueda \cite{HU} posed the conjecture and introduced the distant-atom
+examples used here. The argument draws on the classical bell-shape
+theorem of Kwa\'snicki \cite{Kw}, the free stable laws of Bercovici,
+Pata and Biane \cite{BP}, the parametrization of Hasebe and Kuznetsov
+\cite{HK}, and the boundary theory of Huang and Wang \cite{HW}.
+The author directed the work and is responsible for the content of the paper and for decisions concerning its dissemination.
+
+\section*{Data availability}
+No external data were used. Numerical checks accompany the source in
+\texttt{code/} at \url{https://github.com/yspennstate/stable-processes-initial-laws}.
+No proof depends on them.
+
+\begin{thebibliography}{99}
+
+\bibitem{BP} H.~Bercovici and V.~Pata, Stable laws and domains of attraction in free probability theory, with an appendix by P.~Biane, \emph{Ann. of Math.} \textbf{149} (1999), 1023--1060. \url{https://doi.org/10.2307/121080}.
+
+\bibitem{HK} T.~Hasebe and A.~Kuznetsov, On free stable distributions, \emph{Electron. Commun. Probab.} \textbf{19} (2014), no.~56, 1--12. \url{https://doi.org/10.1214/ECP.v19-3443}.
+
+\bibitem{HSW} T.~Hasebe, T.~Simon and M.~Wang, Some properties of the free stable distributions, \emph{Ann. Inst. Henri Poincar\'e Probab. Stat.} \textbf{56} (2020), 296--325. \url{https://doi.org/10.1214/19-AIHP962}.
+
+\bibitem{HU} T.~Hasebe and Y.~Ueda, Large time unimodality for classical and free Brownian motions with initial distributions, \emph{ALEA Lat. Am. J. Probab. Math. Stat.} \textbf{15} (2018), 353--374. \url{https://doi.org/10.30757/ALEA.v15-15}.
+
+\bibitem{HW} H.-W.~Huang and J.-C.~Wang, Regularity results for free L\'evy processes, \emph{Adv. Math.} \textbf{402} (2022), 108323.
+\url{https://doi.org/10.1016/j.aim.2022.108323}. Numbering follows
+\url{https://arxiv.org/abs/2203.00421}.
+
+\bibitem{Kw} M.~Kwa\'snicki, A new class of bell-shaped functions, \emph{Trans. Amer. Math. Soc.} \textbf{373} (2020), 2255--2280. \url{https://doi.org/10.1090/tran/7825}.
+
+\bibitem{S} Y.~Shmalo, Opposite gaps defeat large-time unimodality for one-sided stable processes, 2026, \url{https://doi.org/10.5281/zenodo.24063846}.
+
+\bibitem{S2} Y.~Shmalo, Initial laws with all moments that stay multimodal under stable evolution, 2026, \url{https://doi.org/10.5281/zenodo.24126361}.
+
+\bibitem{S3} Y.~Shmalo, Free strong unimodality and a conjecture of Hasebe and Ueda, 2026, \url{https://doi.org/10.5281/zenodo.24707920}.
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math research brain}, description of the method with examples, 2026, \url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026, \url{https://doi.org/10.5281/zenodo.24156239}.
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, description of the method, 2026, \url{https://github.com/yspennstate/brain-framework-public}.
+
+\end{thebibliography}
+\end{document}
